@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+
+<head>
+	<title>MOURI Tech Ticketing Application </title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+	<link rel="icon" href="https://www.mouritech.com/wp-content/uploads/2020/01/favicon.png" sizes="32x32" />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+	<style>
+		body {
+			color: #000;
+			overflow-x: hidden;
+			height: 100%;
+			background-color: #B0BEC5;
+			font-family: Montserrat,sans-serif !important;
+			background-repeat: no-repeat
+		}
+
+		.card0 {
+			box-shadow: 0px 4px 8px 0px #757575;
+			border-radius: 0px
+		}
+
+		.card2 {
+			margin: 2em 7em;
+		}
+
+		.logo {
+			width: 300px;
+			margin-top: 20px;
+			margin-left: 35px
+		}
+
+		.logo-text {
+			margin-top: 24px;
+			font-weight: bold;
+			color: #1a237e;
+			font-size: 18px;
+		}
+
+		.border-line {
+			border-right: 1px solid #EEEEEE
+		}
+
+		.line {
+			height: 1px;
+			width: 45%;
+			background-color: #E0E0E0;
+			margin-top: 10px
+		}
+
+		.or {
+			width: 10%;
+			font-weight: bold
+		}
+
+		.text-sm {
+			font-size: 14px !important
+		}
+
+		::placeholder {
+			opacity: 1;
+			font-weight: 300
+		}
+
+		:-ms-input-placeholder {
+			font-weight: 300
+		}
+
+		::-ms-input-placeholder {
+			font-weight: 300
+		}
+
+		input,
+		textarea {
+			padding: 10px 12px 10px 12px;
+			border: 1px solid lightgrey;
+			border-radius: 2px;
+			margin-bottom: 5px;
+			margin-top: 2px;
+			width: 100%;
+			box-sizing: border-box;
+			color: #2C3E50;
+			font-size: 14px;
+			letter-spacing: 1px
+		}
+
+		input:focus,
+		textarea:focus {
+			-moz-box-shadow: none !important;
+			-webkit-box-shadow: none !important;
+			box-shadow: none !important;
+			border: 1px solid #304FFE;
+			outline-width: 0
+		}
+
+		button:focus {
+			-moz-box-shadow: none !important;
+			-webkit-box-shadow: none !important;
+			box-shadow: none !important;
+			outline-width: 0
+		}
+
+		a {
+			color: inherit;
+			cursor: pointer
+		}
+
+		.btn-blue {
+			background-color:#031042;
+			width: 150px;
+			color: #fff;
+			border-radius: 24px;
+		}
+
+		.btn-blue:hover {
+			background-color:#031042;
+			cursor: pointer;
+			color: #fff;
+			border-radius: 24px;
+		}
+
+		.bg-blue {
+			color: #fff;
+			background-color:#031042;
+		}
+
+		p.text-center {
+			padding: 10px;
+			margin-bottom: 0;
+			font-size: 13px;
+		}
+
+		.image {
+			margin-top: 5em;
+			width: 300px;
+			height: 220px;
+		}
+
+		.login-title {
+			font-size: 24px;
+			letter-spacing: 1px;
+			background: -webkit-linear-gradient(#2a64ab 0%, #1A237E 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			line-height: 128%;
+			font-family: "Poppins", sans-serif;
+			font-weight: 600;
+			color: #202020;
+		}
+
+		.login-title-tag {
+			font-size: 14px;
+			font-weight: 500;
+			color: black;
+		}
+		.background-image{
+			background-image: url("/images/login-image.jpg");
+
+		}
+		.custom-control-input:checked~.custom-control-label::before {
+		color: #fff;
+		border-color: #1a237e;
+		background-color: #1a237e;
+		}
+	</style>
+	<div class="container-fluid">
+		<div class="row bg-white" style="height: calc(100vh - 40px);">
+			<div class="col-lg-6 background-image">
+				<div class="card1 pb-5">
+				  
+					<div class="row mb-3"> <img th:src="@{/images/Mouritech-R-Logo.png}" class="logo"></div> </br>
+					
+					<div class="py-2">
+					<h4 style="margin-left: 22px;padding-bottom: 15px; font-size: 26px; font-weight: bold; color: #1b2e72;"> Welcome To MOURI Tech Ticketing Application</h4>
+					<p style="font-size: 15px;line-height: 36px; margin-left: 22px;text-align:justify;">A Trusted Global Enterprise Solutions Provider, helps its clients transform into an intelligent and resilient enterprise. its diverse customer portfolio includes Fortune 500 and top public sector multinational organizations.MOURI Tech offers Business and IT Consulting, Outsourcing, and Engineering Services. It provides best-in-class IT products (including USPTO approved Patent)and leverages its proprietary methodology and accelerators to cater to the business 
+					needs of future forward organizations.</p></div>
+				</div>
+				
+			</div>
+			<div class="col-lg-6">
+				<div class="card2 card border-0 px-4 py-5">
+					<div class="row mb-4 px-3">
+					
+						<p class="mb-0 mr-4 mt-2 login-title"><img th:src="@{/images/ticket.jpg}" width="60" > Ticketing Login</p>
+					</div>
+					<div class="alert alert-danger" role="alert" th:if="${param.error}">
+						The email or password is incorrect!
+					</div>
+					<form class="form-signin" th:action="@{/login}" method="post">
+						<div class="row px-3"> <label class="mb-1">
+								<h6 class="mb-0 text-sm">Email Address <span style="color: red;">*</span></h6>
+							</label> <input class="mb-4" type="text" id="email" name="email"
+								placeholder="Enter email address"> </div>
+						<div class="row px-3"> <label class="mb-1">
+								<h6 class="mb-0 text-sm">Password <span style="color: red;">*</span></h6>
+							</label> <input type="password" id="password" name="password" placeholder="Enter password">
+						</div>
+						<div class="row px-3 mb-4">
+							<div class="custom-control custom-checkbox custom-control-inline"> <input id="chk1"
+									type="checkbox" name="chk" class="custom-control-input"> <label for="chk1"
+									class="custom-control-label text-sm">Remember me</label> </div> <a href="#"
+								class="ml-auto mb-0 text-sm" style="color: #1a237e">Forgot Password?</a>
+						</div>
+						<br/>
+
+						<div class="row mb-3 px-3"> <button type="submit"
+								class="btn btn-blue text-center">Login</button> </div>
+					</form>
+				</div>
+
+			</div>
+		</div>
+		<div class="row bg-blue">
+			<div class="col-sm-12 footer" >
+				<p class="text-center">Copyright © 2005 – 2021 MOURI Tech. All rights reserved.</small>
+			</div>
+		</div>
+	</div>
+	</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+
+<title>All Tickets | Ticketing </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.mouritech.com/wp-content/uploads/2020/01/favicon.png" sizes="32x32" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/css/ticketing-dashboard.css?v=2.0.0 " rel="stylesheet" />
+</head>
+
+<style>
+    .error {
+        color: red;
+    }
+    
+    .card-header {
+		margin-top: 0px !important;
+		padding: 10px 15px 10px !important;
+		background-color: #f7fafc !important;
+		border-top-left-radius: 20px !important;
+		border-top-right-radius: 20px !important;
+		color: #2a3b7b !important;
+		text-align: center;
+		font-weight:bold !important;
+        
+    }
+    
+    .form-group {
+        margin-bottom: 0;
+    }
+    
+    .card form [class*="col-"]:first-child {
+        padding-left: 0px !important;
+    }
+</style>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar">
+            <div class="sidebar-wrapper">
+                <div class="logo border-bottom">
+                    <a href="#" class="simple-text">
+                        <img src="/images/apiic.png" width="78" />
+                    </a>
+                </div>
+                <ul class="nav">
+
+                    <li>
+                        <a class="nav-link" href="/ticket/all">
+                            <i class="nc-icon nc-align-left-2"></i>
+                            <p>All Tickets</p>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/ticket/new">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Open a Ticket</p>
+                        </a>
+                    </li>
+                    <li th:if="${isMis} == false">
+                        <a class="nav-link" href="/ticket/your">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Your Tickets</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" href="/ticket/close">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Closed Tickets</p>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg " color-on-scroll="500">
+                <div class="container-fluid">
+                    <p class="dashboard"><i class="fa fa-tachometer" aria-hidden="true"></i>  Dashboard </p>
+                    <button href="" class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-bar burger-lines"></span>
+                        <span class="navbar-toggler-bar burger-lines"></span>
+                        <span class="navbar-toggler-bar burger-lines"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-end" id="navigation">
+                        <ul class="navbar-nav ml-auto">
+
+                            <li class="nav-item dropdown">
+                                <a th:if="${isAdmin} == true" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="nc-icon nc-circle-09"></i>
+                                    <span class="no-icon" th:text="${loggedInUser.getFirstName()}"></span>
+                                </a>
+
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                    <div th:if="${isAdmin} == true">
+                                        <a class="dropdown-item" href="/admin/">Admin
+											Panel</a>
+                                    </div>
+
+
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" th:if="${isAdmin} == false" id="navbarDropdownMenuLink">
+                                    <i class="nc-icon nc-circle-09"></i>
+                                    <span class="no-icon" th:text="${loggedInUser.getFirstName()}"></span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" th:href="@{/logout}">
+                                    <i class="nc-icon nc-button-power"></i>
+                                    <span class="no-icon">Log out</span>
+                                </a>
+                            </li>
+                        </ul>
+                        </div>
+                    </div>
+            </nav>
+            <!-- End Navbar -->
+            <div class="content">
+                <div class="container-fluid">
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header ">
+                                    <h4 class="card-title"><i class="fa fa-plus-square" aria-hidden="true"></i> Create New Ticket</h4>
+                                   
+                                </div>
+                                <div class="card-body ">
+                                    <form style="width: 480px;
+    margin: 0 auto;" class="form-horizontal" enctype="multipart/form-data" method="POST" th:action="@{/ticket/new}" th:object="${ticket}">
+                                        <fieldset>
+                                            <!-- Form Name -->
+                                            <!-- Text input-->
+                                            <div class="row">
+                                                <div class="col-md-12">
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <label class="control-label" for="title">Title</label>
+                                                            <input required id="title" name="title" th:field="*{title}" type="text" placeholder="" class="form-control input-md title-field">
+                                                            <span th:errors="*{title}" class="error"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+
+
+                                                <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <label class="control-label" for="priority">Priority</label>
+                                                            <select id="priority" name="priority" th:field="*{priority}" class="custom-select">
+														<option th:each="priority : ${prioritys}" th:value="${priority}" th:text="${priority.name}"
+															></option>
+													</select>
+                                                        </div>
+                                                    </div>
+                                                    </div>
+ 													<div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <label class="control-label" for="ticketType">Application</label>
+                                                            <select id="ticketType" name="ticketType" th:field="*{ticketType}" class="custom-select">
+														<option th:each="ticketType : ${ticketTypes}" th:value="${ticketType}" th:text="${ticketType.name}"
+															></option>
+													</select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-12">
+                                                    <!-- Textarea -->
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <label class="control-label" for="description">Description</label>
+                                                            <textarea required rows="4" class="form-control description-field" th:field="*{description}" id="description" name="description"></textarea>
+                                                            <span th:errors="*{description}" class="error"></span>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="col-md-12">
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="control-label" for="files">Upload Files</label>
+                                                                <input id="files" multiple name="files" placeholder="Upload Multiple Files" type="file"></input>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <button type="submit" style="float:right;margin-bottom: 24px;background: linear-gradient(90deg,#ff7425,#ffae80); border:none;" class="btn btn-info btn-fill">Create ticket</button>
+                                                    </div>
+                                                </div>
+                                             </div>
+                                        </fieldset>
+                                    </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                  
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <nav>
+                        <p class="copyright text-center">
+                            Copyright © 2005 – 2021 MOURI Tech. All rights reserved.
+                        </p>
+                    </nav>
+                </div>
+            </footer>
+            </div>
+  </div>
+</body>
+
+</html>

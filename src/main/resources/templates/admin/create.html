@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+
+<title>All Tickets | Ticketing </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/css/ticketing-dashboard.css?v=2.0.0 " rel="stylesheet" />
+</head>
+<style>
+    .error {
+        color: red;
+    }
+    
+    .card-header {
+		margin-top: 0px !important;
+		padding: 10px 15px 10px !important;
+		background-color: #f7fafc !important;
+		border-top-left-radius: 20px !important;
+		border-top-right-radius: 20px !important;
+		color: #2a3b7b !important;
+		text-align: center;
+		font-weight:bold !important;
+        
+    }
+    
+    .form-group {
+        margin-bottom: 0;
+    }
+    
+    .card form [class*="col-"]:first-child {
+        padding-left: 0px !important;
+    }
+</style>
+<body>
+	<div class="wrapper">
+		<div class="sidebar">
+			<div class="sidebar-wrapper">
+				<div class="logo border-bottom">
+					<a href="#" class="simple-text">
+						<img src="/images/apiic.png" width="78" />
+					</a>
+				</div>
+				<ul class="nav">
+					<!--<li class="nav-item active">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="nc-icon nc-chart-pie-35"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>-->
+					<li class="nav-item active">
+						<a class="nav-link" href="/ticket/all">
+							<i class="nc-icon nc-align-left-2"></i>
+							<p>All Tickets</p>
+						</a>
+					</li>
+					<li>
+						<a class="nav-link" href="/ticket/new">
+							<i class="nc-icon nc-money-coins"></i>
+							<p>Open a Ticket</p>
+						</a>
+					</li>
+                     <li>
+                        <a class="nav-link" href="/ticket/your">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Your Tickets</p>
+                        </a>
+                    </li>
+					<li>
+						<a class="nav-link" href="/ticket/close">
+							<i class="nc-icon nc-money-coins"></i>
+							<p>Closed Tickets</p>
+						</a>
+					</li>
+
+				</ul>
+			</div>
+		</div>
+		<div class="main-panel">
+			<!-- Navbar -->
+			<nav class="navbar navbar-expand-lg " color-on-scroll="500">
+				<div class="container-fluid">
+					 <p class="dashboard" > <i class="fa fa-tachometer" aria-hidden="true"></i> Dashboard </p>
+					<button href="" class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+						aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+					</button>
+					<div class="collapse navbar-collapse justify-content-end" id="navigation">
+						<ul class="navbar-nav ml-auto">
+
+							<li class="nav-item dropdown">
+                                <a th:if="${isAdmin} == true" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+									<i class="nc-icon nc-circle-09"></i>
+                                    <span class="no-icon" th:text="${loggedInUser.getFirstName()}"></span>
+								</a>
+								<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    
+                                    <div th:if="${isAdmin} == true">
+                                        <a class="dropdown-item" href="/admin/">Admin
+											Panel</a>
+									</div>
+
+
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" th:href="@{/logout}">
+									<i class="nc-icon nc-button-power"></i>
+									<span class="no-icon">Log out</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</nav>
+			<!-- End Navbar -->
+			<div class="content">
+				<div class="container-fluid">
+					<div class="row">
+
+						<div class="col-md-12">
+							<div class="card">
+							<div class="text-center card-header">
+								<h4 class="card-title"><i class="fa fa-address-card" aria-hidden="true"></i> Register New User</h4>
+							</div>
+								<div class="card-body ">
+									    <form class="form-horizontal" style="width: 420px;margin: 0 auto;" role="form" method="POST" th:action="@{/admin/create}" th:object="${user}">
+        <div class="row">
+            <div class="col-md-3 "></div>
+            <div class="col-md-12">
+                <div class="alert alert-success" role="alert" th:if="${msg}" th:utext="${msg}">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                         <label for="firstName">First Name</label>
+                        <input type="text" th:field="*{firstName}" class="form-control" id="firstName"
+                               placeholder="First Name" required autofocus>
+                    </div>
+                </div>
+         </div>
+		 
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                       <label for="lastName">Last Name</label>
+                        <input type="text" th:field="*{lastName}" class="form-control" id="lastName"
+                               placeholder="Last name" required autofocus>
+                    </div>
+                </div>
+         </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                         <label for="email">Email</label>
+                        <input type="text" th:field="*{email}" class="form-control" id="email"
+                               placeholder="username@email.com" required autofocus>
+                                <p class="text-danger align-middle" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                         </p>
+                    </div>
+                </div>
+           
+           
+        <div class="row">
+           
+            <div class="col-md-12">
+                <div class="form-group has-danger">
+                     <label for="password">Password</label>
+                        <input type="password" th:field="*{password}" class="form-control" id="password"
+                               placeholder="Password" required>
+							   <p class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">
+                         </p>
+                    </div>
+                </div>
+            </div>
+			
+
+        
+        
+         <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                     <label for="firstName">Reports To</label>
+                          
+                           <select th:field="*{reports_To}"  class="form-control" id="reports_To" onchange="departmentName()">
+                           <option th:value="0" >Please Select User</option> 
+                           
+							<option th:each="user:${allUsers}" th:value="${user.id}" th:text="${user.firstName}"/></option>
+									</select> 
+                    </div>
+                </div>
+            </div>
+        
+          <div class="row">
+           
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="firstName">Department</label>
+                          <input type="text" value="" class="form-control" id="department" disabled="disabled">
+                          <input type="text" th:field="*{userDepartmentId}" value="" class="form-control"  id="userDepartmentId" hidden>
+                    </div>
+                </div>
+            </div>
+        
+        
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <button type="submit" style="background: linear-gradient(90deg,#ff7425,#ffae80); border:none; " class="btn btn-success text-white"><i class="fa fa-user-plus"></i> Register</button>
+            </div>
+        </div>
+    </form>
+                                </div>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <nav>
+                        <p class="copyright text-center">
+                          Copyright © 2005 – 2021 MOURI Tech. All rights reserved.
+                        </p>
+                    </nav>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+   <script>
+function departmentName()
+{
+    var userId =$('#reports_To option:selected').attr("value");
+    $.ajax({
+        type: "GET",
+        url: "/rest/departmentName/"+userId,
+        data: {
+        },
+        success: function(data) {
+        	//console.log(data)         	
+        	const  obj = JSON.parse(JSON.stringify(data));
+        	//console.log("jzjklfbk" +obj.departmentName)  
+        	document.getElementById("department").value = obj.departmentName;
+        	document.getElementById("userDepartmentId").value = obj.id;
+        }
+    });
+}
+</script> 
+</html>

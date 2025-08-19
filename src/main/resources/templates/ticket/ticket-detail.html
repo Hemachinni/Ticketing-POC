@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+
+<title>All Tickets | Ticketing </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.mouritech.com/wp-content/uploads/2020/01/favicon.png" sizes="32x32" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/css/ticketing-dashboard.css?v=2.0.0 " rel="stylesheet" />
+<link href="/css/timeline.css?v=2.0.0 " rel="stylesheet" />
+</head>
+<style>
+ th,td{
+  border:1px solid #ddd !important;	
+ }
+</style>
+<body>
+	<div class="wrapper">
+		<div class="sidebar">
+			<div class="sidebar-wrapper">
+				<div class="logo border-bottom">
+					<a href="#" class="simple-text">
+						<img src="/images/apiic.png" width="78" />
+					</a>
+				</div>
+				<ul class="nav">
+					<li class="nav-item active">
+						<a class="nav-link" href="/ticket/all">
+							<i class="nc-icon nc-align-left-2"></i>
+							<p>All Tickets</p>
+						</a>
+					</li>
+					<li>
+						<a class="nav-link" href="/ticket/new">
+							<i class="nc-icon nc-money-coins"></i>
+							<p>Open a Ticket</p>
+						</a>
+					</li>
+					<li th:if="${isMis} == false">
+                        <a class="nav-link" href="/ticket/your">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Your Tickets</p>
+                        </a>
+                    </li>
+					<li>
+						<a class="nav-link" href="/ticket/close">
+							<i class="nc-icon nc-money-coins"></i>
+							<p>Closed Tickets</p>
+						</a>
+					</li>
+
+				</ul>
+			</div>
+		</div>
+		<div class="main-panel">
+			<!-- Navbar -->
+			<nav class="navbar navbar-expand-lg " color-on-scroll="500">
+				<div class="container-fluid">
+					 <p class="dashboard" ><i class="fa fa-tachometer" aria-hidden="true"></i>  Dashboard </p>
+					<button href="" class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+						aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+					</button>
+					<div class="collapse navbar-collapse justify-content-end" id="navigation">
+						<ul class="navbar-nav ml-auto">
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown"
+									aria-haspopup="true" aria-expanded="false">
+									<i class="nc-icon nc-circle-09"></i>
+									<span class="no-icon" th:text="${loggedInUser.getFirstName()}"></span>
+								</a>
+								<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+									
+									<div th:each="role : ${loggedInUser.roles}">
+										<a th:if="${role.role} == 'ADMIN'" class="dropdown-item" href="/admin/">Admin
+											Panel</a>
+									</div>
+									
+
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" th:href="@{/logout}">
+									<i class="nc-icon nc-button-power"></i>
+									<span class="no-icon">Log out</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</nav>
+			<!-- End Navbar -->
+			
+			<div class="content">
+				<div class="container-fluid">
+					<div class="row">
+
+						<div class="col-md-12">
+							<div class="card">
+								<div class="card-header ">
+									<h3 class="card-title" style="font-weight:bold">Ticket Id: <span th:text="${ticket.id}"></span>
+									</h3>
+									<h4 class="m-0" th:text="${ticket.title}"></h4>
+									<div th:if="${isMis} == false">
+									
+									 <div class="container">
+									 <div class="row">
+									  <div class="col-md-8">
+									  <div class="float-right p-2">
+									<div th:if="${ticket.stage.name != 'Closed'}">
+										<div class="d-inline-block">
+											<form method="post" th:action="'/ticket/'+${ticket.id}+'/duplicateTicket'" th:object="${ticket}">
+												<button type="submit" class="btn btn-primary border-0 bg-primary text-white rounded-pill">Duplicate
+													Ticket</button>
+											</form>
+										</div>
+										<div class="d-inline-block">
+											<form class="" method="post" th:action="'/ticket/'+${ticket.id}+'/closeTicket'" th:object="${ticket}">
+												<button type="submit" id="closeId" th:if = "${#lists.size(comments) == 0}" th:onclick="showConfirm();" class="btn bg-danger border-0 text-white rounded-pill">Close Ticket</button>
+												<button type="submit" th:unless = "${#lists.size(comments) == 0}"  class="btn bg-danger border-0 text-white rounded-pill">Close Ticket</button>
+											</form>
+										</div>
+									</div>
+						        <div class="d-inline-block" th:unless="${ticket.stage.name != 'Closed'}">
+						            <form class="" method="post" th:action="'/ticket/'+${ticket.id}+'/reopen'" th:object="${ticket}">
+						                        <button type="submit" class="btn bg-success border-0 rounded-pill text-white">Re-Open Ticket</button>
+						                       <!-- <span class="">Ticket closed <span th:text="${#dates.format(ticket.getDateClosed(), 'M/dd/yyyy h:mm a ')}"></span></span>-->
+						                        
+						            </form>
+						           </div>
+						           </div>
+						           </div>
+						           
+						        </div>
+						        </div>
+						        </div>
+						        </div>
+							<div class="container">
+								<form class="form-horizontal" method="post"
+												enctype="multipart/form-data" th:action="'/ticket/'+${ticket.id}+'/update'" th:object="${ticket}">
+				            <table class="table">
+				                <tr  class="row">				                  
+				                    <th class="col-md-2">Date Opened</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-2" th:text="${#dates.format(ticket.dateOpened, 'dd-MM-yy hh:mm a ')}">DATE</td>
+				                    <th class="col-md-2">Last Update</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-2" th:text="${#dates.format(ticket.lastUpdated, 'dd-MM-yy hh:mm a  ')}"></td>
+				                </tr>
+				                <tr   class="row">
+				                    <th class="col-md-2">Opened By</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-2" th:text="${ticket.createdBy.email}"></td>
+				                    <th class="col-md-2">Assigned to</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-2" th:text="${ticket.assignedTo != null} ? ${ticket.assignedTo.email} : 'Unassigned'">Unassigned</td>
+				                </tr>
+									<tr  class="row">
+										<th class="col-md-2">Status</th>
+										<td style="border:1px solid #ddd !important;" class="col-md-2"> <select id="ticket-status" name="ticket-status" th:field="*{stage}" class="custom-select">
+												<option th:each="stage : ${stages}" th:value="${stage}" th:text="${stage.name}"
+													th:selected="${ticket.stage}"></option>
+											</select>
+										</td>
+										<th class="col-md-2">Application</th>
+										<td style="border:1px solid #ddd !important;" class="col-md-2 px-0"> <select id="ticketType" name="ticketType" th:field="*{ticketType}" class="custom-select">
+												<option th:each="ticketType : ${ticketTypes}" th:value="${ticketType}" th:text="${ticketType.name}"
+												th:selected="${ticketType.name}">
+												</option>
+											</select>
+										</td>
+									</tr>
+				                  <tr   class="row">
+				                  	<th class="col-md-2">Description</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-6">
+				                    	<textarea class="form-control description-field" th:field="*{description}" id="description" name="description" readonly></textarea>
+				                    </td>
+				                    </tr>
+				                  </tr>
+				                 <tr  class="row"  th:if = "${isClosedTicket} == false ">
+				                    <th class="col-md-2">Comment</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-6">
+				                    <textarea required rows="6" class="form-control" maxlength="1000" th:field="*{commentMessage}" id="ticket-commentMessage" name="ticket-commentMessage"
+									 th:text="*{commentMessage}"></textarea></td>
+				                    </tr>
+				                    <tr  class="row" th:if = "${isClosedTicket} == false ">
+				                    <th class="col-md-2">Upload Files</th>
+				                    <td style="border:1px solid #ddd !important;" class="col-md-6">
+				                    <input  id="files" multiple name="files" placeholder="Upload Multiple Files"
+															type="file"></input>
+				                    </tr> 
+				                    
+				            </table>
+				             
+				            <button  th:if = "${isClosedTicket} == false" type="submit" style="margin-bottom: 24px;background: linear-gradient(90deg,#ff7425,#ffae80); border:none;" class="btn btn-primary bg-primary text-white">Update
+																Comment</button>
+																
+							
+				            </form>
+				        </div>
+								
+								
+								<div class="card-body ">
+									<div class="container">
+									<div class="row">
+										<div class="col-md-12 mt-2" th:if = "${#lists.size(comments) != 0}">
+											<h3> Comments History </h3>
+										</div>
+										<div class="col-md-12">
+											<ul class="timeline">
+												<li th:each="comments : ${comments}">
+													<!-- begin timeline-time -->
+													<div class="timeline-time">
+														<span th:text="${#temporals.format(comments.date, 'dd-MM-yyyy')}" class="time"></span>
+													<span th:text="${#temporals.format(comments.date, 'HH:mm')}" class="time"></span>
+												</div>
+												<!-- end timeline-time -->
+												<!-- begin timeline-icon -->
+												<div class="timeline-icon">
+													<a href="javascript:;">&nbsp;</a>
+												</div>
+												<!-- end timeline-icon -->
+												<!-- begin timeline-body -->
+												<div class="timeline-body">
+													<div class="timeline-header">
+														<span class="userimage"><img
+																src="/images/avatar.png"
+																alt=""></span>
+														<span class="username"><a th:text="${comments.createdBy.firstName}+ ' ' +${comments.createdBy.lastName}" href="javascript:;"></a>
+															<small></small></span>
+														<!-- <span class="pull-right text-muted">18 Views</span> -->
+													</div>
+													<div class="timeline-content">
+														<p th:text="${comments.description}">
+													
+														</p>
+													</div>
+													
+												</div>
+												<!-- end timeline-body -->
+											</li>
+											<li  th:if = "${#lists.size(files) != 0}">
+											<div class="col-md-12">
+											
+												<div class="timeline-body" th:each="file : ${files}">
+													<div class="timeline-content" th:if = "${file.filename != null}">
+													<a style="font-size:18px;"th:href="${file.url}"><span th:text="${file.filename}"></a>
+													</div>												
+												</div>
+											</div>
+											</li>
+										</ul>
+										
+										</div>
+									</div>
+								</div>
+								</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer class="footer">
+			<div class="container-fluid">
+				<nav>
+					<p class="copyright text-center">
+						Copyright © 2005 – 2021 MOURI Tech. All rights reserved.
+					</p>
+				</nav>
+			</div>
+		</footer>
+	</div>
+	</div>
+</body>
+<script th:inline="javascript">
+$(document).ready(function () {
+            $("#closeId").click(function (event) {
+                event.preventDefault();
+                alert("Please Provide Comment To Close Ticket...");
+            });
+ });
+</script>
+</html>

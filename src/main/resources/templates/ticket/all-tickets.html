@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+
+<title>All Tickets | Ticketing </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.mouritech.com/wp-content/uploads/2020/01/favicon.png" sizes="32x32" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/css/ticketing-dashboard.css?v=2.0.0 " rel="stylesheet" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar">
+            <div class="sidebar-wrapper">
+                <div class="logo border-bottom">
+                    <a href="#" class="simple-text">
+                        <img src="/images/apiic.png" width="78" />
+                    </a>
+                </div>
+                <ul class="nav">
+
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/ticket/all">
+                            <i class="nc-icon nc-align-left-2"></i>
+                            <p>All Tickets</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" href="/ticket/new">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Open a Ticket</p>
+                        </a>
+                    </li>
+                     <li th:if="${isMis} == false">
+                        <a class="nav-link" href="/ticket/your">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Your Tickets</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" href="/ticket/close">
+                            <i class="nc-icon nc-money-coins"></i>
+                            <p>Closed Tickets</p>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+        
+        
+        
+        <div class="main-panel">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg " color-on-scroll="500">
+                <div class="container-fluid">
+                    <p class="dashboard" > <i class="fa fa-tachometer" aria-hidden="true"></i> Dashboard </p>
+                    <button href="" class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+						<span class="navbar-toggler-bar burger-lines"></span>
+					</button>
+                    <div class="collapse navbar-collapse justify-content-end" id="navigation">
+                        <ul class="navbar-nav ml-auto">
+                            <!--<li class="nav-item">
+								<a class="nav-link" href="#">
+									<i class="nc-icon nc-circle-09"></i>
+									<span class="no-icon" th:text="${loggedInUser.getEmail()}"></span>
+								</a>
+							</li>
+-->
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="nc-icon nc-circle-09"></i>
+                                    <span class="no-icon" th:text="${loggedInUser.getFirstName()}"></span>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    
+                                    <div th:each="role : ${loggedInUser.roles}">
+                                        <a th:if="${role.role} == 'ADMIN'" class="dropdown-item" href="/admin/">Admin
+											Panel</a>
+                                    </div>
+                                    
+
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" th:href="@{/logout}">
+                                    <i class="nc-icon nc-button-power"></i>
+                                    <span class="no-icon">Log out</span>
+                                </a>
+                            </li>
+                        </ul>
+                        </div>
+                    </div>
+            </nav>
+            <!-- End Navbar -->
+            <div class="content">
+                <div class="container-fluid">
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header ">
+                                    <form class="form-horizontal" method="get" th:action="'/ticket/all/project'" >
+										<div class="row">
+										<div class="col-md-6">
+										<h4 class="card-title">All Tickets</h4>
+										 <p class="card-category">To All tickets by Users</p>
+										</div>
+											<div class="col-md-6">
+											<div class="float-right d-flex">
+											<select id="search" name="search" class="form-control">
+											<option th:if="${projectName} == null">Please Select...</option>
+											<option th:if="${projectName} != null" th:value="${projectName}" th:text="${projectName}"></option> 
+											<option th:each="search : ${ticketTypes}" th:value="${search}" th:text="${search.name}" th:if="${projectName} != ${search.name}"></option>
+													</select>
+													<button type="submit"  style="background: linear-gradient(90deg,#ff7425,#ffae80); border:none;" class="btn text-white text-right ml-1" >Search</button>
+													<a href="/ticket/all" style="background: linear-gradient(90deg,#ff7425,#ffae80);border:none;" class="btn text-white text-right ml-1" th:if="${projectName} != null" >Reset</a>
+													</div>
+												
+										</div>
+										</div>
+		                           </form>
+		                          
+                                </div>
+                             
+                                
+                                 
+                                <div class="card-body ">
+                                    <table class="table">
+                                        <thead>
+                                            <tr style="background-color: #2a64ab;">
+                                                <th scope="col">Ticket</th>
+                                                <th scope="col">Ticket Title</th>
+                                                 <th scope="col">Application</th>
+                                                <th scope="col">Last Updated</th>
+                                                <th th:if="${isAdmin} == true" scope="col">Assigned To</th>
+                                                <th scope="col">Priority</th>
+                                                <th class="text-center" scope="col">Stage</th>
+                                            </tr>
+                                        </thead>
+                                        <tr style="border-top: 1px solid #dee2e6;" th:each="ticket : ${openTickets}">
+                                            <td>
+                                                <a  id="ticketId" th:value="${ticket.id}" th:text="${ticket.id}" th:href="@{'/ticket/'+${ticket.id}}"></a>
+                                            </td>
+                                            <td th:text="${ticket.title}"></td>
+                                            <td th:text="${ticket.ticketType}"></td>
+                                            <td th:text="${#dates.format(ticket.lastUpdated, 'dd-MM-yy hh:mm a')}"></td>
+                                            <td th:if="${isAdmin} == true">
+                                                
+                                                <select style="width:136px;" class="form-control" id="users" th:if = "${ticket.assignedTo == null}">   
+													<option selected disabled> Assign To </option>
+													<option th:if = "${ticket.assignedTo == null}" th:each="user:${allUsers}" th:value="${user.id}+ '@'+ ${ticket.id}"
+													th:text="${user.firstName}"/> </option>
+												</select> 
+												
+												<select style="width:136px;" class="form-control" id="users" th:if = "${ticket.assignedTo != null}">   
+													<option disabled> Assign To </option>
+													<option th:each="user:${allUsers}" th:value="${user.id}+ '@'+ ${ticket.id}"
+													th:text="${user.firstName}" th:selected = "${user.firstName == ticket.assignedTo.firstName}" /> </option>
+												</select>
+												
+											</td>
+											<td><span class="" th:text="${ticket.priority}"></span></td>
+                                            <td style="margin-top:15px;"  th:text="${ticket.stage}" th:value="${ticket.stage}" ></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+			 <footer class="footer">
+                <div class="container-fluid">
+                    <nav>
+                        <p class="copyright text-center">
+                          Copyright © 2005 – 2021 MOURI Tech. All rights reserved.
+                        </p>
+                    </nav>
+                </div>
+            </footer>
+            </div>
+        </div>
+</body>
+<script th:inline="javascript">
+    $("table #users").change(function() {
+        let select = document.querySelectorAll('select')
+        select.forEach(function(el) {
+            el.onchange = function() {}
+        })
+        var id = this.value;
+        if (id.includes('@')) {
+            var uId = id.split('@')[0];
+            var tId = id.substring(id.indexOf('@') + 1);
+        }
+        $.ajax({
+            type: "post",
+            url: "/ticket/assignTicket",
+            data: {
+                "id": uId,
+                "ticketId": tId
+            },
+            success: function(data) {}
+        });
+    });
+    
+    $(document).ready(function() {
+	
+		var td_array = document.getElementsByTagName("td");
+
+		for (i = 0; i < td_array.length; i++) {
+			if (td_array[i].textContent == "OPEN") {
+				td_array[i].style.color = "white";
+				td_array[i].style.background  = "#2471A3 ";
+				td_array[i].style.borderRadius  = "15px";
+				td_array[i].style.width  = "125px";	
+				td_array[i].style.height  = "32px";
+				td_array[i].style.lineHeight  = "9px";		
+				td_array[i].style.textAlign  = "center";
+				td_array[i].style.fontWeight  = "bold";				
+           }else if(td_array[i].textContent == "ASSIGNED"){
+	            td_array[i].style.color = "white";
+				td_array[i].style.background  = "orange";
+				td_array[i].style.height  = "32px";
+				td_array[i].style.lineHeight  = "9px";		
+				td_array[i].style.borderRadius  = "15px";
+				td_array[i].style.width  = "125px";	
+				td_array[i].style.textAlign  = "center";	
+          }else if(td_array[i].textContent == "IN_PROGRESS"){
+	            td_array[i].style.color = "white";
+				td_array[i].style.background  = "green";
+				td_array[i].style.borderRadius  = "15px";
+				td_array[i].style.width  = "125px";	
+				td_array[i].style.height  = "32px";
+				td_array[i].style.lineHeight  = "9px";		
+				td_array[i].style.textAlign  = "center";
+				td_array[i].style.fontWeight  = "bold";				
+          }else if(td_array[i].textContent == "HOLD"){
+	            td_array[i].style.color = "white";
+				td_array[i].style.background  = "grey";
+				td_array[i].style.borderRadius  = "15px";
+				td_array[i].style.width  = "125px";	
+				td_array[i].style.height  = "32px";
+				td_array[i].style.lineHeight  = "9px";		
+				td_array[i].style.textAlign  = "center";
+				td_array[i].style.fontWeight  = "bold";				
+          }else if(td_array[i].textContent == "PENDING"){
+	            td_array[i].style.color = "white";
+				td_array[i].style.background  = "black";
+				td_array[i].style.borderRadius  = "15px";
+				td_array[i].style.width  = "125px";	
+				td_array[i].style.height  = "32px";
+				td_array[i].style.lineHeight  = "9px";		
+				td_array[i].style.textAlign  = "center";
+				td_array[i].style.fontWeight  = "bold";				
+          }else if(td_array[i].textContent == "LOW"){
+	            td_array[i].style.color = "green";
+	              td_array[i].style.fontWeight  = "bold";
+	          
+          }else if(td_array[i].textContent == "MEDIUM"){
+	            td_array[i].style.color = "orange";
+	            td_array[i].style.fontWeight  = "bold";
+	          ;	
+          }else if(td_array[i].textContent == "HIGH"){
+	            td_array[i].style.color = "#D8300C";
+	            td_array[i].style.fontWeight  = "bold";
+	          
+          };
+};
+    
+});
+</script>
+
+</html>
